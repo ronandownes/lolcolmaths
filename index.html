@@ -41,7 +41,8 @@ const data={"title":"Leaving Certificate Mathematics — Ordinary Level","versio
 const groupNames={common:"Common to all strands",number:"Number strand",geometry:"Geometry and trigonometry strand",algebra:"Algebra and functions strand",statistics:"Statistics and probability strand"};
 const byCode=Object.fromEntries(data.outcomes.map(x=>[x.code,x]));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const lines=s=>esc(s||"");
+const cleanBody=s=>String(s||"").split("\\n").filter(l=>![/^(?:Number|Geometry and trigonometry|Algebra and functions|Statistics and probability) strand$/,/^Students should be able to:$/].some(r=>r.test(l.trim()))).join("\\n").trim();
+const lines=s=>esc(cleanBody(s));
 const toast=document.getElementById("toast");let toastTimer;
 function notify(msg){toast.textContent=msg;toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),1800)}
 async function copyText(text){try{await navigator.clipboard.writeText(text);notify("Copied to clipboard")}catch(e){notify("Clipboard access was blocked by the browser")}}
